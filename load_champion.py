@@ -2,8 +2,9 @@
 load the champion model by alias and predict on a few rows 
 """
 
-import os 
-import mlflow 
+import os
+
+import mlflow
 from sklearn.datasets import fetch_california_housing
 
 mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI","http://127.0.0.1:5000"))

@@ -2,16 +2,14 @@
 Serve the model via FastAPI 
 """
 
-import os 
+import logging
+import os
 from contextlib import asynccontextmanager
 
 import mlflow
-import pandas as pd 
+import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field 
-
-import logging 
-
+from pydantic import BaseModel, Field
 
 TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
 MODEL_URI = os.getenv("MODEL_URI", "models:/california-housing@champion")

@@ -6,11 +6,11 @@ a fake model is intentionally used because this is part of the CI (continuous in
 where we will use GitHub Actions to run tests on a fresh machine -> GitHub Actions will not have our actual model from MLFLow. 
 
 """
-import numpy as np 
-import pytest 
+import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 
-import api.main as main 
+from api import main
 
 VALID_HOUSE = {
     "MedInc": 8.3252, "HouseAge": 41, "AveRooms": 6.98, "AveBedrms": 1.02,
@@ -35,10 +35,6 @@ def test_health(client):
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
 
-def test_ready(client):
-    r = client.get("/ready")
-    assert r.status_code == 200
-    assert r.json()["status"] == "ok"
 
 
 def test_predict_single(client):

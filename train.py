@@ -1,11 +1,13 @@
-import argparse 
-import random 
-from pathlib import Path 
-import numpy as np 
-import pandas as pd 
-import joblib 
-import os 
+import argparse
+import os
+import random
+from pathlib import Path
 
+import mlflow
+import mlflow.sklearn
+import numpy as np
+import pandas as pd
+from mlflow.models import infer_signature
 from sklearn.datasets import fetch_california_housing
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
@@ -13,11 +15,6 @@ from sklearn.metrics import root_mean_squared_error
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-
-import mlflow 
-import mlflow.sklearn
-from mlflow.models import infer_signature
-
 
 TARGET = "MedHouseVal" #median house value in units of $100k 
 ARTIFACT_DIR = Path('artifacts')
@@ -93,7 +90,7 @@ def main() -> None:
     X_train, X_test, y_train, y_test = split(df, args.test_size, args.seed)
     print(f"train={len(X_train)} rows, test={len(X_test)} rows")
 
-    best_name, best_model, best_rmse = None, None, float("inf")
+    # best_name, best_model, best_rmse = None, None, float("inf")
 
     for name, model in build_models(args).items():
         with mlflow.start_run(run_name=name):        
