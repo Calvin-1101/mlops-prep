@@ -1,0 +1,64 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name:  california-housing-api
+  namespace: mlops 
+  labels: 
+    app: california-housing-api
+
+spec: 
+  replicas: 2 
+  selector: 
+    matchLabels:
+      app: california-housing-api 
+
+  template: 
+    metadata: 
+      labels: 
+        app: california-housing-api 
+    
+    spec: 
+      securityContext:
+        runAsNonRoot: true 
+        runAsUser: 1000 
+
+      containers:
+        - name: api
+          image: ghcr.io/calvin-1101/california-housing-api:de3587052673147f75130ad88121315bbbb3f427
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: api-secrets
+          resources:
+            requests:            # what the scheduler reserves for the pod
+              cpu: 100m
+              memory: 1Gi
+            limits:              # hard ceiling: over the memory limit, the pod is killed (OOMKilled)
+              cpu: 1
+              memory: 3Gi
+          livenessProbe:         # failing → container restarted
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:        # failing → pod removed from Service traffic, not restarted
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          
+          startupProbe:
+            httpGet: 
+              path: /health 
+              port: 8000 
+            periodSeconds: 5 
+            failureThreshold: 60
+          
+          securityContext:
+            allowPrivilegeEscalation: false

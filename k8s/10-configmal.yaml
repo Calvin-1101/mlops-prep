@@ -1,0 +1,13 @@
+#configmap holds non-sensitive configuration information
+
+apiVersion: v1 
+kind: ConfigMap 
+metadata:
+  name: api-config 
+  namespace: mlops 
+
+data: 
+  MLFLOW_TRACKING_URI: "http://host.docker.internal:5000"
+  MODEL_URI: "models:/california-housing@champion"
+  MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"
+  MLFLOW_HTTP_REQUEST_TIMEOUT: "10"
