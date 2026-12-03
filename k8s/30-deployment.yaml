@@ -24,7 +24,7 @@ spec:
 
       containers:
         - name: api
-          image: ghcr.io/calvin-1101/california-housing-api:de3587052673147f75130ad88121315bbbb3f427
+          image: ghcr.io/calvin-1101/california-housing-api:eb3a9c3d5122443b9b83081c3a054c3524dcd8f7
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
