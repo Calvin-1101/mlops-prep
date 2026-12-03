@@ -65,9 +65,6 @@ def test_empty_request_rejected(client):
     assert r.status_code == 422
 
 
-
-
-
 @pytest.fixture
 def broken_client(monkeypatch):
     def fail_to_load():
@@ -92,3 +89,10 @@ def test_not_ready_when_model_fails_to_load(broken_client):
 def test_predict_returns_503_when_not_ready(broken_client):
     r = broken_client.post("/predict", json={"features": [VALID_HOUSE]})
     assert r.status_code == 503
+
+def test_metrics_exposed(client):
+    client.post("/predict", json={"features": [VALID_HOUSE]})
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert 'api_requests_total{method="POST",path="/predict",status="200"}' in r.text
+    assert "model_prediction_value_bucket" in r.text
